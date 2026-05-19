@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Suryansh 💖</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+}
+
+.card{
+background:white;
+padding:40px;
+border-radius:25px;
+text-align:center;
+width:90%;
+max-width:500px;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+position:relative;
+}
+
+h1{
+color:#ff4b6e;
+margin-bottom:20px;
+font-size:34px;
+}
+
+p{
+font-size:24px;
+margin-bottom:30px;
+color:#444;
+}
+
+.btns{
+position:relative;
+height:150px;
+}
+
+button{
+position:absolute;
+padding:14px 35px;
+border:none;
+border-radius:40px;
+font-size:20px;
+cursor:pointer;
+transition:0.2s;
+}
+
+#yes{
+background:#ff4b6e;
+color:white;
+left:90px;
+top:40px;
+}
+
+#yes:hover{
+transform:scale(1.1);
+}
+
+#no{
+background:#ddd;
+color:black;
+left:260px;
+top:40px;
+}
+
+.message{
+margin-top:20px;
+font-size:22px;
+color:#ff2e63;
+font-weight:bold;
+min-height:30px;
+}
+
+.heart{
+position:absolute;
+font-size:30px;
+animation:float 4s linear infinite;
+}
+
+@keyframes float{
+from{
+transform:translateY(100vh);
+opacity:1;
+}
+to{
+transform:translateY(-120vh);
+opacity:0;
+}
+}
+
+.success{
+font-size:30px;
+color:#ff2e63;
+animation:pop .5s ease;
+}
+
+@keyframes pop{
+from{
+transform:scale(0);
+}
+to{
+transform:scale(1);
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Emotional Music -->
+<audio id="sadMusic">
+<source src="https://cdn.pixabay.com/download/audio/2022/03/24/audio_c8f42c4c09.mp3?filename=sad-emotional-piano-ambient-12474.mp3" type="audio/mp3">
+</audio>
+
+<!-- Celebration Music -->
+<audio id="partyMusic">
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_57e7b0d6be.mp3?filename=success-1-6297.mp3" type="audio/mp3">
+</audio>
+
+<div class="card">
+
+<h1>💖 For Suryansh 💖</h1>
+
+<p>Do You Love Me? 🥺</p>
+
+<div class="btns">
+<button id="yes">Yes 💘</button>
+<button id="no">No 😢</button>
+</div>
+
+<div class="message" id="msg"></div>
+
+</div>
+
+<script>
+
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const msg = document.getElementById("msg");
+
+const sadMusic = document.getElementById("sadMusic");
+const partyMusic = document.getElementById("partyMusic");
+
+const emotionalTexts = [
+"Please socho na 🥺",
+"Dil toot jayega 😭",
+"No mat bolo 😭💔",
+"Ek baar Yes kar do 💖",
+"Sach me No? 😢",
+"Please maan jao 😭",
+"Tum Yes bolte hue cute lagti ho 💘"
+];
+
+// 🔥 unlock audio on first touch/click
+document.body.addEventListener("click", () => {
+
+sadMusic.play().then(()=>{
+sadMusic.pause();
+sadMusic.currentTime = 0;
+});
+
+partyMusic.play().then(()=>{
+partyMusic.pause();
+partyMusic.currentTime = 0;
+});
+
+},{once:true});
+
+function moveButton(){
+
+// 🎵 emotional sound
+sadMusic.pause();
+sadMusic.currentTime = 0;
+sadMusic.play();
+
+const x = Math.random()*300;
+const y = Math.random()*90;
+
+noBtn.style.left = `${x}px`;
+noBtn.style.top = `${y}px`;
+
+const randomText =
+emotionalTexts[Math.floor(Math.random()*emotionalTexts.length)];
+
+msg.innerHTML = randomText;
+}
+
+noBtn.addEventListener("mouseover", moveButton);
+
+noBtn.addEventListener("click", moveButton);
+
+
+// ✅ YES BUTTON
+yesBtn.addEventListener("click", ()=>{
+
+partyMusic.play();
+
+document.querySelector(".card").innerHTML = `
+<div class="success">
+
+💖 YAYYYYY!! 💖 <br><br>
+
+I Knew You Love Me 😍 <br><br>
+
+Forever Together 🌹
+
+</div>
+`;
+
+for(let i=0;i<50;i++){
+createHeart();
+}
+
+});
+
+
+// 💖 floating hearts
+function createHeart(){
+
+const heart = document.createElement("div");
+
+heart.classList.add("heart");
+
+heart.innerHTML = "💖";
+
+heart.style.left = Math.random()*100 + "vw";
+
+heart.style.animationDuration =
+(Math.random()*3+2)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},5000);
+
+}
+
+</script>
+
+</body>
+</html>
